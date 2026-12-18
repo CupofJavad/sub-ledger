@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Subscriptions Valuation &amp; Utilization Command</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-mark" aria-hidden="true">G$</div>
+      <div>
+        <h1>Subscription Valuation &amp; Utilization</h1>
+        <p class="subtitle">Google AI Ultra + Google Workspace (Business Domain) + Growth &amp; Cloud Credits &middot; <span id="meta-updated">Loading...</span></p>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <label class="ctrl-pill">
+        <span>Ultra Tier</span>
+        <select id="select-ultra-tier" aria-label="Google AI Ultra Tier">
+          <option value="ultra_20x">Ultra 20x ($199.99/mo)</option>
+          <option value="ultra_5x">Ultra 5x ($99.99/mo)</option>
+        </select>
+      </label>
+
+      <label class="ctrl-pill">
+        <span>Workspace</span>
+        <select id="select-ws-tier" aria-label="Google Workspace Business Tier">
+          <option value="business_starter">Starter ($7/mo)</option>
+          <option value="business_standard">Standard ($14/mo)</option>
+          <option value="business_plus">Plus ($22/mo)</option>
+        </select>
+      </label>
+
+      <label class="ctrl-pill">
+        <span>WS Billing</span>
+        <select id="select-ws-billing" aria-label="Workspace Billing Cycle">
+          <option value="annual">Annual</option>
+          <option value="flexible">Flex (+20%)</option>
+        </select>
+      </label>
+
+      <button type="button" id="btn-add-item" class="btn btn-primary">+ Add Service</button>
+      <a href="/api/export.csv" class="btn btn-ghost">CSV</a>
+      <a href="/api/export.md" class="btn btn-ghost">MD</a>
+      <button type="button" id="btn-theme" class="btn btn-ghost" aria-label="Toggle Color Theme">Light</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" aria-label="Executive Valuation Metrics">
+      <article class="kpi-card">
+        <div class="kpi-label">Monthly Subscription Spend</div>
+        <div class="kpi-value" id="kpi-cost">$0.00</div>
+        <div class="kpi-sub" id="kpi-cost-annual">$0.00 / yr</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-label">Active Bundled Value (SMRV)</div>
+        <div class="kpi-value kpi-blue" id="kpi-smrv">$0.00</div>
+        <div class="kpi-sub" id="kpi-smrv-sub">0.00x theoretical max ROI</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-label">Captured Monthly Value</div>
+        <div class="kpi-value kpi-green" id="kpi-captured">$0.00</div>
+        <div class="kpi-sub" id="kpi-captured-sub">0.00x ROI &middot; 0% payback</div>
+        <progress id="kpi-payback-bar" class="payback-bar" value="0" max="100"></progress>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-label">Left on the Table / Month</div>
+        <div class="kpi-value kpi-amber" id="kpi-wasted">$0.00</div>
+        <div class="kpi-sub" id="kpi-wasted-sub">$0.00 / yr actionable gap</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-label">Unclaimed One-Time Credits</div>
+        <div class="kpi-value kpi-crimson" id="kpi-credits">$0</div>
+        <div class="kpi-sub" id="kpi-credits-sub">Guaranteed promos + grants</div>
+      </article>
+    </section>
+
+    <section class="sub-strip" id="sub-strip" aria-label="Subscription Rollup"></section>
+
+    <section class="insights-grid">
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Top Lucrative Quick Wins</h2>
+            <p class="panel-sub">Highest unclaimed monthly cash-equivalent value &amp; urgent promotional credits</p>
+          </div>
+          <span class="badge badge-crimson" id="quick-win-badge">Priority Queue</span>
+        </div>
+        <div id="quick-wins-list" class="quick-wins-list"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Captured vs. Unclaimed Value by Category</h2>
+            <p class="panel-sub">Monthly Standalone Market Replacement Value (USD/mo)</p>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><span class="dot dot-green"></span>Captured</span>
+            <span class="legend-item"><span class="dot dot-amber"></span>Unclaimed</span>
+          </div>
+        </div>
+        <div id="category-chart-wrap" class="chart-wrap"></div>
+      </article>
+    </section>
+
+    <section class="panel ledger-panel">
+      <div class="panel-head ledger-head">
+        <div>
+          <h2>Complete Itemized Valuation Ledger</h2>
+          <p class="panel-sub" id="ledger-count-label">Showing 0 services</p>
+        </div>
+
+        <div class="filter-bar">
+          <input type="search" id="filter-search" placeholder="Search service, quota, or note..." aria-label="Search services">
+          <select id="filter-sub" aria-label="Filter by Subscription">
+            <option value="all">All Subscriptions</option>
+          </select>
+          <select id="filter-category" aria-label="Filter by Category">
+            <option value="all">All Categories</option>
+          </select>
+          <select id="filter-status" aria-label="Filter by Status">
+            <option value="all">All Statuses</option>
+            <option value="not_started">Not Started</option>
+            <option value="active_any">Activated / Active</option>
+            <option value="maxed">Maxed (100%)</option>
+            <option value="has_promo">Has 1x Credits</option>
+            <option value="excluded">N/A, Locked or Retired</option>
+          </select>
+          <select id="filter-tier" aria-label="Filter by Value Tier">
+            <option value="all">All Tiers</option>
+            <option value="S">Tier S (Critical)</option>
+            <option value="A">Tier A (High)</option>
+            <option value="B">Tier B (Useful)</option>
+            <option value="C">Tier C (Bonus)</option>
+          </select>
+          <select id="filter-sort" aria-label="Sort services">
+            <option value="opportunity">Sort: Opportunity Score</option>
+            <option value="waste">Sort: Left on Table ($)</option>
+            <option value="smrv">Sort: Highest SMRV ($)</option>
+            <option value="captured">Sort: Captured ($)</option>
+            <option value="util_asc">Sort: Utilization (Low-High)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="items-list" class="items-list"></div>
+    </section>
+
+    <section class="panel audit-panel">
+      <details>
+        <summary class="audit-summary">Recent Utilization Audit Log (Pacific Time)</summary>
+        <div id="audit-log-list" class="audit-list"></div>
+      </details>
+    </section>
+  </main>
+
+  <dialog id="add-modal" class="modal">
+    <form id="add-item-form" class="modal-form">
+      <div class="modal-head">
+        <h3>Add Subscription, Service, or Tool</h3>
+        <button type="button" id="btn-close-modal" class="btn btn-ghost">Close</button>
+      </div>
+      <div class="form-grid">
+        <label>
+          <span>Service / Tool Name *</span>
+          <input type="text" id="add-name" required placeholder="e.g., Vercel Pro, SuperGrok, Upstash">
+        </label>
+        <label>
+          <span>Subscription Bucket</span>
+          <select id="add-sub">
+            <option value="custom_external">Other / Custom Subscriptions</option>
+            <option value="google_ai_ultra">Google AI Ultra (Personal)</option>
+            <option value="google_workspace">Google Workspace (Business Domain)</option>
+            <option value="google_growth_cloud">Google Growth, Ads &amp; Cloud</option>
+          </select>
+        </label>
+        <label>
+          <span>Standalone Market Value (SMRV $/mo)</span>
+          <input type="number" id="add-smrv" min="0" step="0.01" value="20">
+        </label>
+        <label>
+          <span>Your Monthly Cost ($/mo, 0 if bundled)</span>
+          <input type="number" id="add-cost" min="0" step="0.01" value="0">
+        </label>
+        <label>
+          <span>One-Time Promo Credit ($ optional)</span>
+          <input type="number" id="add-promo" min="0" step="1" value="0">
+        </label>
+        <label>
+          <span>Current Utilization (%)</span>
+          <input type="number" id="add-util" min="0" max="100" step="1" value="0">
+        </label>
+        <label>
+          <span>Category</span>
+          <input type="text" id="add-category" value="Custom Tools &amp; SaaS">
+        </label>
+        <label>
+          <span>Value Tier</span>
+          <select id="add-tier">
+            <option value="S">S - Critical / Cash Equivalent</option>
+            <option value="A">A - High Leverage</option>
+            <option value="B" selected>B - Useful</option>
+            <option value="C">C - Nice to Have</option>
+          </select>
+        </label>
+        <label class="full-span">
+          <span>Activation / Dashboard URL</span>
+          <input type="url" id="add-url" placeholder="https://...">
+        </label>
+        <label class="full-span">
+          <span>Notes &amp; First Action</span>
+          <input type="text" id="add-notes" placeholder="Why this matters or next activation step">
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="btn-cancel-modal" class="btn btn-ghost">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save to Ledger</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

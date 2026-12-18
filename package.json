@@ -1,0 +1,27 @@
+{
+  "name": "sub-ledger",
+  "version": "1.0.0",
+  "description": "Zero-dependency, zero-telemetry local Node.js CLI and loopback dashboard for auditing Google AI Ultra, Workspace, and SaaS subscription ROI and waste.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "sub-ledger": "./tracker.mjs"
+  },
+  "scripts": {
+    "start": "node tracker.mjs serve",
+    "summary": "node tracker.mjs summary",
+    "test": "node tests/verify_tracker.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CupofJavad/sub-ledger.git"
+  },
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/CupofJavad"
+  }
+}

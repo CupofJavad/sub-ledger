@@ -1,0 +1,6 @@
+# Local runtime exports and personal backups
+exports/
+*.bak
+*.local.json
+.DS_Store
+Thumbs.db
